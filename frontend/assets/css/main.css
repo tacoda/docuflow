@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary-gradient {
+    background: linear-gradient(to right, #0ea5e9, #3b82f6);
+    transition: all 0.3s;
+  }
+  
+  .btn-primary-gradient:hover {
+    background: linear-gradient(to right, #0284c7, #2563eb);
+  }
+  
+  .text-gradient {
+    background: linear-gradient(to right, #0ea5e9, #a855f7);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  
+  .progress-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .progress-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    animation: shimmer 2s linear infinite;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
